@@ -78,24 +78,15 @@ const ogImageFullUrl = new URL(resolvePath(ogImage), Astro.site);
 {description && <meta property="twitter:description" content={description} />}
 {twitterHandle && <meta property="twitter:site" content={twitterHandle} />}
 
-<!-- PageFind -->
-<link href={resolvePath("/pagefind/pagefind-ui.css")} rel="stylesheet" />
-<script is:inline src={resolvePath("/pagefind/pagefind-ui.js")}></script>
-
 <!-- Logo -->
-{
-  GLOBAL.logo && (
-    <div
-      id="logo-srcs"
-      style="display: none;"
-      data-dark-src={resolvePath(GLOBAL.logo.darkThemeSrc, Astro.url.pathname)}
-      data-light-src={resolvePath(
-        GLOBAL.logo.lightThemeSrc,
-        Astro.url.pathname,
-      )}
-    />
-  )
-}
+{GLOBAL.logo && (
+  <div
+    id="logo-srcs"
+    style="display: none"
+    data-dark-src={resolvePath(GLOBAL.logo.darkThemeSrc, Astro.url.pathname)}
+    data-light-src={resolvePath(GLOBAL.logo.lightThemeSrc, Astro.url.pathname)}
+  />
+)}
 
 <script is:inline>
   function init() {

@@ -34,12 +34,16 @@ function buildToc(headings: Heading[]) {
   <summary>Table of Contents</summary>
   <nav class="">
     <ul class="py-3">
-      {toc.map((heading) => <TableOfContentsHeading heading={heading} />)}
+      {toc.map((heading) => (
+        <TableOfContentsHeading heading={heading} />
+      ))}
     </ul>
   </nav>
 </details>
 
 <style>
+  @reference "../styles/global.css";
+
   summary {
     @apply cursor-pointer rounded-t-lg px-3 py-1.5 font-medium transition-colors;
   }

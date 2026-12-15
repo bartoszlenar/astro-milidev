@@ -8,7 +8,7 @@ import ProjectCardButton from "@components/ProjectCardButton.astro";
 export async function getStaticPaths({ paginate }: { paginate: any }) {
   const { entries } = await getFilteredCollectionEntries("projects");
   const posts = entries.map((post) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: post,
   }));
 
@@ -26,15 +26,11 @@ const entries = page.data.map((pageEntry) => ({
 
 <RootPageIndex title="Projects">
   {
-    (
-      <ul class="animate not-prose mb-12 flex flex-col gap-4">
-        {entries.map((entry) => (
-          <li>
-            <ProjectCardButton entry={entry} />
-          </li>
-        ))}
-      </ul>
-    )
+    <ul class="animate not-prose mb-12 flex flex-col gap-4">
+      {entries.map((entry) => <li>
+        <ProjectCardButton entry={entry} />
+      </li>)}
+    </ul>
   }
 
   <PageNavigation page={page} />

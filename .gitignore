@@ -1,5 +1,9 @@
 # build output
 dist/
+
+# generated search index (built into dist/ by astro-pagefind)
+public/pagefind/
+
 # generated types
 .astro/
 
@@ -23,5 +27,6 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# Claude Code
+# Claude Code & agentic workflow
 .claude/worktrees/
+.scratch/

@@ -54,64 +54,46 @@ const talks = await getCollectionEntries("talks", HOME.talkEntries ?? 0);
           </article>
         </section>
 
-        {
-          blog.length > 0 && (
-            <section class="animate space-y-6">
-              <div class="flex flex-wrap items-center justify-between gap-y-2">
-                <h2 class="font-semibold text-black dark:text-white">
-                  Recent blog posts
-                </h2>
-                <TextLink href="blog">all blog posts </TextLink>
-              </div>
-              <ul class="not-prose flex flex-col gap-4">
-                {blog.map((post) => (
-                  <li>
-                    <BlogCardButton entry={post} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        }
+        {blog.length > 0 && <section class="animate space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-y-2">
+            <h2 class="font-semibold text-black dark:text-white">
+              Recent blog posts
+            </h2>
+            <TextLink href="blog">all blog posts </TextLink>
+          </div>
+          <ul class="not-prose flex flex-col gap-4">
+            {blog.map((post) => <li>
+              <BlogCardButton entry={post} />
+            </li>)}
+          </ul>
+        </section>}
 
-        {
-          talks.length > 0 && (
-            <section class="animate space-y-6">
-              <div class="flex flex-wrap items-center justify-between gap-y-2">
-                <h2 class="font-semibold text-black dark:text-white">
-                  Recent talks
-                </h2>
-                <TextLink href="talks">all talks </TextLink>
-              </div>
-              <ul class="not-prose flex flex-col gap-4">
-                {talks.map((talk) => (
-                  <li>
-                    <TalkCardButton entry={talk} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        }
-        {
-          projects.length > 0 && (
-            <section class="animate space-y-6">
-              <div class="flex flex-wrap items-center justify-between gap-y-2">
-                <h2 class="font-semibold text-black dark:text-white">
-                  Recent projects
-                </h2>
-                <TextLink href="projects">all projects </TextLink>
-              </div>
-              <ul class="not-prose flex flex-col gap-4">
-                {projects.map((project) => (
-                  <li>
-                    <ProjectCardButton entry={project} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        }
+        {talks.length > 0 && <section class="animate space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-y-2">
+            <h2 class="font-semibold text-black dark:text-white">
+              Recent talks
+            </h2>
+            <TextLink href="talks">all talks </TextLink>
+          </div>
+          <ul class="not-prose flex flex-col gap-4">
+            {talks.map((talk) => <li>
+              <TalkCardButton entry={talk} />
+            </li>)}
+          </ul>
+        </section>}
+        {projects.length > 0 && <section class="animate space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-y-2">
+            <h2 class="font-semibold text-black dark:text-white">
+              Recent projects
+            </h2>
+            <TextLink href="projects">all projects </TextLink>
+          </div>
+          <ul class="not-prose flex flex-col gap-4">
+            {projects.map((project) => <li>
+              <ProjectCardButton entry={project} />
+            </li>)}
+          </ul>
+        </section>}
       </div>
     </aside>
   </Container>

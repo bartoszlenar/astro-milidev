@@ -43,7 +43,6 @@ To see the site in the production mode (remember to build the site with `npm run
 npm run preview
 ```
 
-
 ## Customize the website metadata
 
 To change the website metadata, edit `src/consts.ts`.
@@ -165,7 +164,6 @@ All above are displayed below the bio.
 - `type` and `href` - the type of the contact (will be rendered as the link) and the URL that the link navigates to.
 - `displayAs` - optional, but if present - rendered instead of the `type`.
 
-
 ## Set up the address
 
 Navigate to the `astro.config.mjs` file and set the `site` and `base` properties.
@@ -179,12 +177,7 @@ Navigate to the `astro.config.mjs` file and set the `site` and `base` properties
 export default defineConfig({
   site: "https://bartoszlenar.github.io",
   base: "/astro-milidev/",
-  integrations: [tailwind(), sitemap(), mdx(), pagefind()],
-  markdown: {
-    shikiConfig: {
-      theme: "css-variables",
-    },
-  },
+  // ...the rest of the config stays as it is
 });
 ```
 
@@ -231,7 +224,7 @@ RSS is generated automatically. The feed is available at `/feed.xml` and configu
 
 ### Collections
 
-The collections are stored in the `src/content` directory and each collection has its own subdirectory. 
+The collections are stored in the `src/content` directory and each collection has its own subdirectory.
 At the beginning there are bunch of example entries (e.g. this very file) that you can safely delete, so `blog`, `projects` and `talks` directories are empty.
 
 More: [Collections guide](../collections-guide)

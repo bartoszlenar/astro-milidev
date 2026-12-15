@@ -1,7 +1,13 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
+import { glob } from "astro/loaders";
+
+/** Markdown/MDX entries in `src/content/<name>`; files starting with `_` are skipped. */
+const entriesIn = (name: string) =>
+  glob({ pattern: "**/[^_]*.{md,mdx}", base: `./src/content/${name}` });
 
 const blog = defineCollection({
-  type: "content",
+  loader: entriesIn("blog"),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
@@ -14,7 +20,7 @@ const blog = defineCollection({
 });
 
 const projects = defineCollection({
-  type: "content",
+  loader: entriesIn("projects"),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
@@ -27,7 +33,7 @@ const projects = defineCollection({
 });
 
 const talks = defineCollection({
-  type: "content",
+  loader: entriesIn("talks"),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),

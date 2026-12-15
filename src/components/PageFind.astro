@@ -1,30 +1,29 @@
 ---
-import Search from "astro-pagefind/components/Search";
+import PagefindConfig from "astro-pagefind/components/PagefindConfig.astro";
 ---
 
 <aside data-pagefind-ignore>
   <div
     transition:persist
     id="backdrop"
-    class="bg-[rgba(0, 0, 0, 0.5] invisible fixed left-0 top-0 z-50 flex h-screen w-full justify-center p-6 backdrop-blur-sm"
+    class="invisible fixed left-0 top-0 z-50 flex h-screen w-full justify-center bg-black/50 p-6 backdrop-blur-xs"
   >
     <div
       id="pagefind-container"
-      class="m-0 flex h-fit max-h-[80%] w-full max-w-screen-sm flex-col overflow-auto rounded border border-black/15 bg-neutral-100 p-2 px-4 py-3 shadow-lg dark:border-white/20 dark:bg-neutral-900"
+      class="m-0 flex h-fit max-h-[80%] w-full max-w-(--breakpoint-sm) flex-col overflow-auto rounded-sm border border-black/15 bg-neutral-100 p-2 px-4 py-3 shadow-lg dark:border-white/20 dark:bg-neutral-900"
     >
-      <Search
-        id="search"
-        className="pagefind-ui"
-        uiOptions={{
-          showImages: false,
-          excerptLength: 15,
-          resetStyles: false,
-        }}
-      />
+      <div id="search">
+        <PagefindConfig excerpt-length="15" />
+        <pagefind-input></pagefind-input>
+        <pagefind-summary></pagefind-summary>
+        <pagefind-results hide-sub-results></pagefind-results>
+      </div>
       <div class="mr-2 pb-1 pt-4 text-right text-xs dark:prose-invert">
-        Press <span class="prose text-xs dark:prose-invert"
+        Press
+        <span class="prose text-xs dark:prose-invert"
           ><kbd class="">Esc</kbd></span
-        > or click anywhere to close
+        >
+        or click anywhere to close
       </div>
     </div>
   </div>
@@ -35,18 +34,21 @@ import Search from "astro-pagefind/components/Search";
   const backdrop = document.getElementById("backdrop");
 
   function openPagefind() {
-    const searchDiv = document.getElementById("search");
-    const search = searchDiv.querySelector("input");
+    const search = document.querySelector("#search input");
     setTimeout(() => {
-      search.focus();
+      search?.focus();
     }, 0);
     backdrop?.classList.remove("invisible");
     backdrop?.classList.add("visible");
   }
 
   function closePagefind() {
-    const search = document.getElementById("search");
-    search.value = "";
+    const search = document.querySelector("#search input");
+    if (search?.value) {
+      // the component UI listens for input events to clear its results
+      search.value = "";
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    }
     backdrop?.classList.remove("visible");
     backdrop?.classList.add("invisible");
   }
@@ -57,7 +59,9 @@ import Search from "astro-pagefind/components/Search";
   });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "/") {
+    const typing =
+      e.target.closest?.("input, textarea") || e.target.isContentEditable;
+    if (e.key === "/" && !typing) {
       e.preventDefault();
       openPagefind();
     } else if ((e.metaKey || e.ctrlKey) && e.key === "k") {
@@ -75,7 +79,7 @@ import Search from "astro-pagefind/components/Search";
 
   // close pagefind when searched result(link) clicked
   document.addEventListener("click", (event) => {
-    if (event.target.classList.contains("pagefind-ui__result-link")) {
+    if (event.target.closest?.("#search a")) {
       closePagefind();
     }
   });
@@ -94,39 +98,114 @@ import Search from "astro-pagefind/components/Search";
 </script>
 
 <style is:global>
-  :root {
-    --pagefind-ui-scale: 0.75;
-    --pagefind-ui-border-width: 1px;
-    --pagefind-ui-border-radius: 3px;
-    --pagefind-ui-font: "Geist", sans-serif;
-    --pagefind-ui-primary: #3d3d3d;
-    --pagefind-ui-text: #3d3d3d;
-    --pagefind-ui-background: #ffffff;
-    --pagefind-ui-border: #d0d0d0;
-    --pagefind-ui-tag: #f5f5f5;
+  /*
+    Pagefind component UI themed with the 1.1.0 search palette and sizes
+    (the Default UI ran at --pagefind-ui-scale 0.75).
+    Colours go through the component UI's --pf-* variables.
+  */
+  #search {
+    /* 1.1.0 asked for an unloaded "Geist" family, so it rendered in sans-serif */
+    --pf-font: sans-serif;
+    --pf-text: #3d3d3d;
+    --pf-text-secondary: #3d3d3d;
+    --pf-text-muted: var(--color-neutral-500);
+    --pf-background: #fff;
+    --pf-border: #d0d0d0;
+    --pf-border-focus: #a3a3a3;
+    --pf-hover: var(--color-neutral-100);
+    --pf-skeleton: var(--color-neutral-200);
+    --pf-skeleton-shine: var(--color-neutral-100);
+    --pf-outline-focus: #3d3d3d;
+    --pf-outline-width: 1px;
+    --pf-border-radius: 3px;
+    --pf-input-height: 48px;
+    --pf-input-font-size: 15.75px;
+    --pf-summary-font-size: 12px;
+    --pf-result-title-font-size: 15.75px;
+    --pf-result-excerpt-font-size: 12px;
+    --pf-results-gap: 0;
   }
 
-  .dark {
-    --pagefind-ui-primary: #d4d4d4;
-    --pagefind-ui-text: #d4d4d4;
-    --pagefind-ui-background: #171717;
-    --pagefind-ui-border: #404040;
+  .dark #search {
+    --pf-text: var(--color-neutral-300);
+    --pf-text-secondary: var(--color-neutral-300);
+    --pf-text-muted: #a3a3a3;
+    --pf-background: var(--color-neutral-900);
+    --pf-border: var(--color-neutral-700);
+    --pf-border-focus: var(--color-neutral-500);
+    --pf-hover: var(--color-neutral-800);
+    --pf-skeleton: var(--color-neutral-800);
+    --pf-skeleton-shine: var(--color-neutral-700);
+    --pf-outline-focus: var(--color-neutral-300);
   }
 
-  #search input {
-    font-weight: normal;
-  }
+  /*
+    Layout overrides. The component UI's own rules carry three ID-level
+    :is(*, #\#) prefixes so they beat host styles; these add one more.
+  */
+  #search:is(*, #\#):is(*, #\#):is(*, #\#) {
+    & .pf-input {
+      padding-inline-start: 40px;
+    }
 
-  #search p {
-    font-weight: normal;
-  }
+    & .pf-input::placeholder {
+      color: var(--color-gray-400);
+      opacity: 0.2;
+    }
 
-  #search .pagefind-ui__result-title {
-    font-weight: 600;
-  }
+    & .pf-input-wrapper::before {
+      inset-inline-start: 15px;
+      background-color: var(--pf-text);
+      opacity: 0.7;
+    }
 
-  #search .pagefind-ui__message {
-    padding: 0;
-    padding-bottom: 0.75rem;
+    & .pf-input-clear {
+      font-size: 11px;
+      color: var(--pf-text);
+    }
+
+    & .pf-summary {
+      color: var(--pf-text);
+      line-height: 18px;
+      padding: 15px 0 0.75rem;
+    }
+
+    & .pf-result {
+      gap: 0;
+      padding: 15px 0 22.5px;
+      border-top: 1px solid var(--pf-border);
+    }
+
+    & .pf-result:last-child {
+      border-bottom: 1px solid var(--pf-border);
+    }
+
+    & .pf-result-card {
+      padding: 7.5px 0 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    & .pf-result-card:has([data-pf-selected]) {
+      background: var(--pf-hover);
+    }
+
+    & .pf-result-title {
+      font-weight: 600;
+    }
+
+    & .pf-result-excerpt {
+      margin-top: 3px;
+      white-space: normal;
+      overflow: visible;
+    }
+
+    & .pf-result-excerpt mark {
+      background-color: Mark;
+      color: MarkText;
+      font-weight: inherit;
+    }
   }
 </style>

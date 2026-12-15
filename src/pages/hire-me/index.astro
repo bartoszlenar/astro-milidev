@@ -30,18 +30,14 @@ const linkedInContact = CONTACT.find((contact) => contact.type === "LinkedIn");
     </section>
   </div>
 
-  {
-    linkedInContact && (
-      <div class="animate mb-4">
-        <p class="mb-1">Or you can check my LinkedIn profile:</p>
-        <section>
-          <ArrowCardButton
-            href={linkedInContact.href}
-            text="Navigate to LinkedIn"
-            openInNewTab
-          />
-        </section>
-      </div>
-    )
-  }
+  {linkedInContact && <div class="animate mb-4">
+    <p class="mb-1">Or you can check my LinkedIn profile:</p>
+    <section>
+      <ArrowCardButton
+        href={linkedInContact.href}
+        text="Navigate to LinkedIn"
+        openInNewTab
+      />
+    </section>
+  </div>}
 </RootPageIndex>

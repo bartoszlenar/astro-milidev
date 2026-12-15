@@ -11,20 +11,18 @@ const { small } = Astro.props;
 
 <div style={small ? "font-size: 0.875rem" : ""}>
   <p>
-    Astro Milidev is a minimalistic portfolio+blog <TextLink
-      href="https://astro.build">Astro</TextLink
-    > theme.
+    Astro Milidev is a minimalistic portfolio+blog
+    <TextLink href="https://astro.build">Astro</TextLink> theme.
   </p>
 
   <p>
-    It originates from <TextLink href="https://github.com/trevortylerlee"
-      >Trevor Lee</TextLink
-    >'s <TextLink href="https://astro-micro.vercel.app/">Astro Micro</TextLink> theme,
-    which is based on <TextLink href="https://github.com/markhorn-dev"
-      >Mark Horn</TextLink
-    >'s <TextLink href="https://astro-nano-demo.vercel.app/"
-      >Astro Nano</TextLink
-    > (after "nano" and "micro" comes "mili", hence the first part of the name).
+    It originates from
+    <TextLink href="https://github.com/trevortylerlee">Trevor Lee</TextLink>'s
+    <TextLink href="https://astro-micro.vercel.app/">Astro Micro</TextLink>
+    theme, which is based on
+    <TextLink href="https://github.com/markhorn-dev">Mark Horn</TextLink>'s
+    <TextLink href="https://astro-nano-demo.vercel.app/">Astro Nano</TextLink>
+    (after "nano" and "micro" comes "mili", hence the first part of the name).
   </p>
 
   <p>
@@ -34,16 +32,20 @@ const { small } = Astro.props;
   </p>
 
   <p>
-    The changelog is available in this post: <TextLink
+    The changelog is available in this post:
+    <TextLink
       href={resolvePath(
         "/blog/everything-new-in-astro-milidev",
         Astro.url.pathname,
-      )}>Everything new in Astro Milidev</TextLink
-    >. Another post <TextLink
-      href={resolvePath("/blog/getting-started", Astro.url.pathname)}
+      )}
+      >Everything new in Astro Milidev</TextLink
+    >. Another post
+    <TextLink href={resolvePath("/blog/getting-started", Astro.url.pathname)}
       >Getting started</TextLink
-    > explains the configuration process step by step. The code is MIT-licensed and
-    available on <TextLink href="https://github.com/bartoszlenar/astro-milidev"
+    >
+    explains the configuration process step by step. The code is MIT-licensed
+    and available on
+    <TextLink href="https://github.com/bartoszlenar/astro-milidev"
       >GitHub</TextLink
     >.
   </p>

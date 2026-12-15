@@ -11,13 +11,9 @@ const { heading } = Astro.props;
   <TextLink href={"#" + heading.slug} underline>
     {heading.text}
   </TextLink>
-  {
-    heading.subheadings.length > 0 && (
-      <ul class="translate-x-3">
-        {heading.subheadings.map((subheading: Heading) => (
-          <Astro.self heading={subheading} />
-        ))}
-      </ul>
-    )
-  }
+  {heading.subheadings.length > 0 && <ul class="translate-x-3">
+    {heading.subheadings.map((subheading: Heading) => (
+      <Astro.self heading={subheading} />
+    ))}
+  </ul>}
 </li>
