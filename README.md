@@ -22,7 +22,7 @@ Enjoy!
 
 ## Changelog
 
-The current version is v2.0.0
+The current version is v2.1.1
 
 Changelog is available [here](./CHANGELOG.md).
 

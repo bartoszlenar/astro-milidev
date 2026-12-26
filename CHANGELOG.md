@@ -5,6 +5,29 @@ All notable changes to the [Astro Milidev](https://github.com/bartoszlenar/astro
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.1] - 2026-12-26
+
+### Fixed
+
+- The version number in `package.json` and the README, which 2.1.0 left at 2.0.0, and the missing changelog entry for 2.1.0.
+
+## [2.1.0] - 2026-12-26
+
+Lighter fonts and a search box fix.
+
+### Changed
+
+- Geist Sans and Geist Mono now come from the variable font packages (`@fontsource-variable/geist` and `@fontsource-variable/geist-mono` 6) instead of one file per weight. A build ships 13 font files (165 KB) instead of 90 (1.24 MB).
+- Astro 7.5.1 to 7.5.3 and `@astrojs/mdx` 8.2.0 to 8.2.1.
+
+### Fixed
+
+- Search: the search box is fully hidden while the modal is closed.
+
+### Migrating
+
+- **Fonts:** the font family names changed. If your own CSS uses `"Geist Sans"` or `"Geist Mono"`, rename them to `"Geist Variable"` and `"Geist Mono Variable"`. Tailwind's `font-sans` and `font-mono` classes need no change.
+
 ## [2.0.0] - 2026-12-15
 
 Upgrading the stack to Astro 7 and Tailwind CSS 4. Every page URL and feed link stays the same, and the site looks the same in light and dark mode, apart from the visible changes listed below.
